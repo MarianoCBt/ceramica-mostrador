@@ -12,7 +12,9 @@ const BASE = 'https://www.crecerpoles.com.ar'
 const SITEMAP = `${BASE}/sitemap.xml`
 export const SALIDA = path.join(RAIZ, 'public', 'catalogo.json')
 export const CAMBIOS = path.join(RAIZ, 'public', 'cambios.json')
-const CACHE = path.join(RAIZ, 'scripts', '.cache-productos.json')
+const REVISADO = path.join(RAIZ, 'public', 'revisado.json')
+// La caché va en el repo: la usa la actualización diaria de GitHub Actions
+const CACHE = path.join(RAIZ, 'scripts', 'cache-productos.json')
 const CONCURRENCIA = 4
 const PAUSA_MS = 150
 const IVA = 0.21
@@ -297,10 +299,16 @@ export async function generar(cache, urlsVigentes) {
       nuevosCambios.push({ fecha: ahora, tipo: 'eliminado', id: a.id, nombre: a.nombre, antes: a.precio })
   }
 
+  await fs.mkdir(path.dirname(SALIDA), { recursive: true })
+  // Fecha de la última revisión (cambie algo o no): la muestra la app
+  await fs.writeFile(REVISADO, JSON.stringify({ revisado: ahora }))
+
+  // Si nada cambió, no se reescribe el catálogo (evita commits de 2 MB iguales)
+  const igual = anterior && JSON.stringify(anterior.productos) === JSON.stringify(productos)
+  if (igual) return { productos: productos.length, cambios: [], sinCambios: true }
+
   const historial = await leerJson(CAMBIOS, { cambios: [] })
   const cambios = [...nuevosCambios, ...historial.cambios].slice(0, MAX_HISTORIAL)
-
-  await fs.mkdir(path.dirname(SALIDA), { recursive: true })
   await fs.writeFile(SALIDA, JSON.stringify({ actualizado: ahora, productos }))
   await fs.writeFile(CAMBIOS, JSON.stringify({ actualizado: ahora, cambios }))
   return { productos: productos.length, cambios: nuevosCambios }
@@ -311,6 +319,13 @@ export async function generar(cache, urlsVigentes) {
 // Rápida: solo el sitemap (segundos).
 export async function revisarSitemap(cache) {
   const { productos, categorias } = await leerSitemap()
+  // Protección: si la web devuelve muy pocos productos (caída, rediseño…),
+  // no seguir, para no "eliminar" medio catálogo.
+  const guardados = Object.keys(cache).length
+  if (guardados > 100 && productos.length < guardados * 0.5)
+    throw new Error(
+      `La web devolvió ${productos.length} productos y hay ${guardados} guardados. Se frena por seguridad: revisá la web.`,
+    )
   const enWeb = new Set(productos.map((e) => e.url))
   const nuevos = productos.filter((e) => !cache[e.url])
   const modificados = productos.filter((e) => cache[e.url] && cache[e.url].lastmod !== e.lastmod)

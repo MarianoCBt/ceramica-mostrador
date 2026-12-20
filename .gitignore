@@ -1,4 +1,3 @@
 node_modules
 dist
-scripts/.cache-productos.json
 scripts/ultima-descarga.log

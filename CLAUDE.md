@@ -34,8 +34,8 @@ npm run catalogo:todo  # vuelve a bajar TODO (para tener los precios al día)
 - El precio sin impuestos se calcula como `precio / 1.21` (igual que la web).
 - De la descripción se infiere: `tempMin/tempMax`, `vajilla`, `acabado`,
   `presentacion` ({cantidad, unidad: 'cc'|'g'}) — ver `interpretar()`.
-- Salida: `public/catalogo.json`. Caché: `scripts/.cache-productos.json`
-  (ignorada por git; permite retomar si se corta).
+- Salida: `public/catalogo.json`. Caché: `scripts/cache-productos.json`
+  (va en el repo; permite retomar si se corta).
 - El sitio es Next.js + Medusa; la API (`api.crecerpoles.com.ar`) pide una
   clave publicable que no es pública: **no la buscamos ni la usamos**. Solo
   datos públicos de las páginas, a ritmo tranquilo.
@@ -56,6 +56,23 @@ npm run catalogo:todo  # vuelve a bajar TODO (para tener los precios al día)
   El historial se ve también en la versión publicada; las tarjetas marcan
   ▲/▼ % si el precio cambió en los últimos 30 días.
 - La lógica compartida (CLI + plugin) está en `scripts/catalogo-lib.mjs`.
+
+## Publicación y actualización diaria
+- GitHub Pages: https://marianocbt.github.io/ceramica-mostrador/ (repo
+  público `MarianoCBt/ceramica-mostrador`). `deploy.yml` publica en cada push a
+  `main` y también acepta `workflow_dispatch`.
+- `actualizar-precios.yml` corre todos los días a las 10:00 UTC (y a mano):
+  `node scripts/bajar-catalogo.mjs --precios`, commitea `public/*.json` +
+  `scripts/cache-productos.json` como `github-actions[bot]` y lanza
+  `deploy.yml` con `gh workflow run` (un push hecho con GITHUB_TOKEN no dispara
+  otros workflows).
+- La caché `scripts/cache-productos.json` **va en el repo** (la necesita el
+  workflow para no volver a bajar 3.600 páginas).
+- `generar()` no reescribe `catalogo.json` si nada cambió; siempre escribe
+  `public/revisado.json` (fecha que muestra la app).
+- Protección: si el sitemap trae menos de la mitad de los productos guardados,
+  `revisarSitemap()` frena con error (no "elimina" medio catálogo).
+- El bot commitea a diario: **hacer `git pull` antes de trabajar**.
 
 ## Diseño
 - Tema claro cálido ("barro"), tokens `--color-*` en `src/index.css`. Usar

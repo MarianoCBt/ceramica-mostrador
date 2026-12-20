@@ -56,7 +56,11 @@ async function main() {
     cache,
     rev.productos.map((e) => e.url),
   )
-  console.log(`Listo: ${r.productos} productos → public/catalogo.json · ${r.cambios.length} cambios registrados`)
+  console.log(
+    r.sinCambios
+      ? `Listo: ${r.productos} productos, sin cambios.`
+      : `Listo: ${r.productos} productos → public/catalogo.json · ${r.cambios.length} cambios registrados`,
+  )
 }
 
 main().catch((e) => {

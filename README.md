@@ -20,7 +20,17 @@ npm install
 npm run dev
 ```
 
+Publicada en https://marianocbt.github.io/ceramica-mostrador/
+
 ## Actualizar precios
+
+**Automático (no hay que hacer nada):** todos los días a las 7:00 (hora
+argentina), GitHub Actions revisa la web, aplica los cambios y vuelve a
+publicar el sitio (`.github/workflows/actualizar-precios.yml`). Para forzarlo
+en el momento: en GitHub, **Actions → Actualizar precios → Run workflow**.
+
+> Como el robot sube cambios al repo todos los días, antes de tocar algo en la
+> PC hacé `git pull`.
 
 **Desde la app** (con `npm run dev` corriendo en la PC): en Buscar, tocá
 **🔄 Cambios → Buscar cambios en la web**. En unos 3 minutos muestra qué precios

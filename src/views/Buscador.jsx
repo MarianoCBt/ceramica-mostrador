@@ -33,7 +33,7 @@ function Chip({ activo, onClick, children, color }) {
 }
 
 export default function Buscador({ consultaInicial = '' }) {
-  const { cargando, error, productos, actualizado } = useCatalogo()
+  const { cargando, error, productos, actualizado, revisado } = useCatalogo()
   const [consulta, setConsulta] = useState(consultaInicial)
   const [categoria, setCategoria] = useState('')
   const [grupo, setGrupo] = useState('')
@@ -186,11 +186,11 @@ export default function Buscador({ consultaInicial = '' }) {
         </select>
       </div>
       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--color-faint)]">
-        {actualizado && (
+        {(revisado || actualizado) && (
           <span>
-            Precios de la web al{' '}
-            {new Date(actualizado).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' })}. Confirmá en el
-            sistema antes de cobrar.
+            Precios revisados en la web el{' '}
+            {new Date(revisado || actualizado).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' })}.
+            Confirmá en el sistema antes de cobrar.
           </span>
         )}
         <button

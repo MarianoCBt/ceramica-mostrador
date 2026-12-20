@@ -10,6 +10,6 @@ export default defineConfig(({ command }) => ({
   plugins: [react(), tailwindcss(), catalogo()],
   server: {
     // Que regenerar el catálogo no provoque recargas de la página
-    watch: { ignored: ['**/public/catalogo.json', '**/public/cambios.json', '**/scripts/.cache-*'] },
+    watch: { ignored: ['**/public/catalogo.json', '**/public/cambios.json', '**/public/revisado.json', '**/scripts/cache-productos.json'] },
   },
 }))

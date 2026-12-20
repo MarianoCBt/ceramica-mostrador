@@ -31,8 +31,13 @@ function cargar() {
         if (!r.ok) throw new Error('No se encontró el catálogo')
         return r.json()
       })
-      .then((data) => ({
+      .then(async (data) => ({
         actualizado: data.actualizado,
+        // Última revisión diaria (aunque no haya habido cambios)
+        revisado: await fetch(`${import.meta.env.BASE_URL}revisado.json?v=${version}`, { cache: 'no-cache' })
+          .then((r) => (r.ok ? r.json() : {}))
+          .then((d) => d.revisado || null)
+          .catch(() => null),
         productos: data.productos.map((p) => ({
           ...p,
           grupo: grupoTemp(p),
