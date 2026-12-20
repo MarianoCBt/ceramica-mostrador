@@ -189,7 +189,7 @@ export default function Buscador({ consultaInicial = '' }) {
         {(revisado || actualizado) && (
           <span>
             Precios revisados en la web el{' '}
-            {new Date(revisado || actualizado).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' })}.
+            {new Date(revisado || actualizado).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' })} ·
             Confirmá en el sistema antes de cobrar.
           </span>
         )}
