@@ -168,7 +168,7 @@ export default function Buscador({ consultaInicial = '' }) {
           <button
             type="button"
             onClick={limpiar}
-            className="text-[var(--color-brand)] underline-offset-2 transition-colors hover:text-[var(--color-brand-dark)] hover:underline"
+            className="text-[var(--color-brand)] underline-offset-2 transition-colors hover:text-[var(--color-brand-text)] hover:underline"
           >
             Quitar filtros
           </button>
@@ -303,7 +303,7 @@ function Tarjeta({ p, cambio, abierta, onToggle }) {
             )}
           </div>
           <p className="mt-1 flex flex-wrap items-center gap-2">
-            <span className="text-lg font-bold text-[var(--color-brand-dark)]">{pesos(p.precio)}</span>
+            <span className="text-lg font-bold text-[var(--color-brand-text)]">{pesos(p.precio)}</span>
             {cambio && cambio.despues === p.precio && (
               <span title={`Antes: ${pesos(cambio.antes)}`}>
                 <Variacion antes={cambio.antes} despues={cambio.despues} chico />

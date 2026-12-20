@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Buscador from './views/Buscador'
 import Aprender from './views/Aprender'
 import Calculadora from './views/Calculadora'
+import { useTema } from './utils/tema'
 
 // Navegación por hash: #buscar?q=engobe  ·  #aprender/engobe  ·  #calcular/pincel
 function leerHash() {
@@ -26,6 +27,7 @@ const SECCIONES = [
 
 export default function App() {
   const [ruta, setRuta] = useState(leerHash)
+  const [tema, alternarTema] = useTema()
 
   useEffect(() => {
     const f = () => {
@@ -54,7 +56,7 @@ export default function App() {
                 href={'#' + s.id}
                 className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   ruta.vista === s.id
-                    ? 'bg-[var(--color-brand-light)] text-[var(--color-brand-dark)]'
+                    ? 'bg-[var(--color-brand-light)] text-[var(--color-brand-text)]'
                     : 'text-[var(--color-muted)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-ink)]'
                 }`}
               >
@@ -62,6 +64,15 @@ export default function App() {
               </a>
             ))}
           </nav>
+          <button
+            type="button"
+            onClick={alternarTema}
+            aria-label={tema === 'oscuro' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+            title={tema === 'oscuro' ? 'Modo claro' : 'Modo oscuro'}
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-border)] text-lg transition-colors hover:border-[var(--color-brand)] hover:bg-[var(--color-surface-2)]"
+          >
+            <span aria-hidden>{tema === 'oscuro' ? '☀️' : '🌙'}</span>
+          </button>
         </div>
       </header>
 

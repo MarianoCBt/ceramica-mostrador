@@ -69,7 +69,7 @@ function Resultado({ children }) {
 function Grande({ children, chico }) {
   return (
     <p>
-      <span className="text-3xl font-bold text-[var(--color-brand-dark)]">{children}</span>
+      <span className="text-3xl font-bold text-[var(--color-brand-text)]">{children}</span>
       {chico && <span className="ml-1.5 text-[var(--color-muted)]">{chico}</span>}
     </p>
   )
@@ -486,7 +486,7 @@ function Contraccion() {
           href="https://www.crecerpoles.com.ar/ar/fichas-tecnicas/pastas"
           target="_blank"
           rel="noreferrer"
-          className="inline-block text-sm text-[var(--color-brand)] transition-colors hover:text-[var(--color-brand-dark)] hover:underline"
+          className="inline-block text-sm text-[var(--color-brand)] transition-colors hover:text-[var(--color-brand-text)] hover:underline"
         >
           📄 Fichas técnicas de pastas ↗
         </a>

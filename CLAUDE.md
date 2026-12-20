@@ -75,9 +75,16 @@ npm run catalogo:todo  # vuelve a bajar TODO (para tener los precios al día)
 - El bot commitea a diario: **hacer `git pull` antes de trabajar**.
 
 ## Diseño
-- Tema claro cálido ("barro"), tokens `--color-*` en `src/index.css`. Usar
-  siempre los tokens, nunca colores fijos de Tailwind. Nada de
+- Paleta cálida ("barro") con **modo claro y oscuro**. Tokens `--color-*` en
+  `@theme` de `src/index.css` (claro) y sobrescritos en
+  `:root[data-theme='dark']` (oscuro). Todo color nuevo necesita valor en
+  los dos. Usar siempre los tokens, nunca colores fijos de Tailwind. Nada de
   `transition-all`.
+- Marca como **texto** (precios, links): `--color-brand-text`; como fondo de
+  botón: `--color-brand` / hover `--color-brand-dark`.
+- Tema: la primera vez sigue al sistema; el botón 🌙/☀️ del header lo fija en
+  `localStorage` (`mostrador.tema`). Un script en `index.html` lo aplica
+  antes de pintar (sin destello); la lógica está en `src/utils/tema.js`.
 - Mobile-first: barra inferior en celular, nav arriba en desktop.
 - No usar logo ni marca del local: es una herramienta interna.
 

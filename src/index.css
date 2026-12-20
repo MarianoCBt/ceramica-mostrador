@@ -9,6 +9,7 @@
   --color-brand: #b4532a;
   --color-brand-dark: #923f1d;
   --color-brand-light: #f6e2d6;
+  --color-brand-text: #923f1d; /* marca como texto (precios, links) */
   --color-ink: #2b2420;
   --color-muted: #6f625a;
   --color-faint: #a2958b;
@@ -23,6 +24,37 @@
   --color-temp-media: #8a5a9e;
   --color-temp-alta: #2f6f9a;
   --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Modo oscuro: mismos tokens, tonos de barro cocido. Lo activa
+   data-theme="dark" en <html> (ver index.html y App.jsx). */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #171310;
+  --color-surface: #221c18;
+  --color-surface-2: #2d2520;
+  --color-border: #3d332c;
+  --color-brand: #c2602f;
+  --color-brand-dark: #a44f24;
+  --color-brand-light: #3b2519;
+  --color-brand-text: #ef9b6e;
+  --color-ink: #f2eae2;
+  --color-muted: #b5a698;
+  --color-faint: #85776b;
+  --color-ok: #74c995;
+  --color-ok-light: #1c3324;
+  --color-aviso: #e3b45c;
+  --color-aviso-light: #3a2d12;
+  --color-sube: #f2867b;
+  --color-sube-light: #3e1d1a;
+  --color-temp-tercer: #8a8a35;
+  --color-temp-baja: #c4642a;
+  --color-temp-media: #9465a8;
+  --color-temp-alta: #3a7cab;
 }
 
 html,

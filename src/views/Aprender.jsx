@@ -38,7 +38,7 @@ export default function Aprender({ tema }) {
         Explicaciones cortas para responder en el mostrador. Empezá por{' '}
         <a
           href="#aprender/checklist"
-          className="font-medium text-[var(--color-brand)] transition-colors hover:text-[var(--color-brand-dark)] hover:underline"
+          className="font-medium text-[var(--color-brand)] transition-colors hover:text-[var(--color-brand-text)] hover:underline"
         >
           las 5 preguntas
         </a>
@@ -70,7 +70,7 @@ export default function Aprender({ tema }) {
                     {t.emoji}
                   </span>
                   <span>
-                    <span className="block font-semibold transition-colors group-hover:text-[var(--color-brand-dark)]">
+                    <span className="block font-semibold transition-colors group-hover:text-[var(--color-brand-text)]">
                       {t.titulo}
                     </span>
                     <span className="mt-0.5 block text-sm text-[var(--color-muted)]">{t.resumen}</span>
@@ -93,7 +93,7 @@ function Detalle({ t }) {
     <article>
       <a
         href="#aprender"
-        className="text-sm text-[var(--color-brand)] transition-colors hover:text-[var(--color-brand-dark)] hover:underline"
+        className="text-sm text-[var(--color-brand)] transition-colors hover:text-[var(--color-brand-text)] hover:underline"
       >
         ← Todos los temas
       </a>
@@ -119,7 +119,7 @@ function Detalle({ t }) {
 
       {t.preguntar && (
         <div className="mt-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-brand-light)] p-4">
-          <h2 className="font-semibold text-[var(--color-brand-dark)]">💬 Preguntale al cliente</h2>
+          <h2 className="font-semibold text-[var(--color-brand-text)]">💬 Preguntale al cliente</h2>
           <ul className="mt-2 space-y-1">
             {t.preguntar.map((p, i) => (
               <li key={i}>

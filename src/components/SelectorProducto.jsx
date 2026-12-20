@@ -31,7 +31,7 @@ export default function SelectorProducto({ unidad, valor, onChange, sugerencia =
             onChange('')
             setAbierto(true)
           }}
-          className="rounded-md px-2 py-1 text-sm text-[var(--color-brand-dark)] transition-colors hover:bg-[var(--color-surface)]"
+          className="rounded-md px-2 py-1 text-sm text-[var(--color-brand-text)] transition-colors hover:bg-[var(--color-surface)]"
         >
           Cambiar
         </button>
